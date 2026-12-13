@@ -7,3 +7,17 @@ function combine(a, b, operation) {
 
 exports.add = (a, b) => combine(a, b, (x, y) => x + y);
 exports.subtract = (a, b) => combine(a, b, (x, y) => x - y);
+
+exports.transpose = a => a[0].map((_, j) => a.map(row => row[j]));
+
+exports.multiply = (a, b) => {
+  if (a[0].length !== b.length) {
+    throw new RangeError('Кількість стовпців першої матриці має дорівнювати кількості рядків другої');
+  }
+  const columns = exports.transpose(b);
+  return a.map(row => columns.map(column =>
+    row.reduce((sum, x, i) => sum + x * column[i], 0)
+  ));
+};
+
+exports.scale = (a, factor) => a.map(row => row.map(x => x * factor));

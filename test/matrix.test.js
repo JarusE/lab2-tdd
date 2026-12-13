@@ -42,3 +42,24 @@ describe('Транспонування та множення', () => {
     expect(input).to.deep.equal([[-2, 4]]);
   });
 });
+
+describe('Перевірка вхідних даних', () => {
+  for (const invalid of [[], [[]], [[1], [2, 3]], [['2']], [[NaN]], [[Infinity]]]) {
+    it('відхиляє ' + String(JSON.stringify(invalid, (_, v) =>
+      typeof v === 'number' && !Number.isFinite(v) ? String(v) : v)), () => {
+      expect(() => matrix.transpose(invalid)).to.throw(TypeError, 'матриця');
+    });
+  }
+
+  it('перевіряє другий аргумент додавання', () => {
+    expect(() => matrix.add([[1]], [[null]])).to.throw(TypeError);
+  });
+
+  it('перевіряє перший множник', () => {
+    expect(() => matrix.multiply([[false]], [[1]])).to.throw(TypeError);
+  });
+
+  it('відхиляє рядок замість числа', () => {
+    expect(() => matrix.scale([[1]], '2')).to.throw(TypeError);
+  });
+});

@@ -1,0 +1,12 @@
+{
+  "name": "testing-lab2",
+  "private": true,
+  "scripts": {
+    "test": "mocha"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.7.3"
+  },
+  "main": "matrix.js"
+}
